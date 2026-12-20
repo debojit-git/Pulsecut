@@ -69,35 +69,68 @@ flowchart LR
 
 ## Quickstart
 
-### 1. Clone & Install
+### Prerequisites
+
+- Node.js 20 or newer and npm
+- Git
+- A Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) for live analysis (optional for Demo Mode)
+
+### 1. Clone and install
+
 ```bash
-git clone https://github.com/<your-username>/pulsecut.git
-cd pulsecut
-npm install
+git clone https://github.com/debojit-git/Pulsecut.git
+cd Pulsecut
+npm ci
 ```
 
-### 2. Configure Gemini API Key *(Optional)*
-Without an API key, PulseCut runs seamlessly in **Demo Mode** with instant heuristic analysis. To enable live **Gemini 4 Hydrogen** multimodal analysis:
+### 2. Choose Demo Mode or live Gemini
+
+**Demo Mode** works without an API key. Skip this step to try the built-in script analysis and hook rewrites immediately. Demo results are heuristic estimates. Uploaded videos in Demo Mode are not analyzed multimodally.
+
+For live Gemini analysis, copy the example environment file.
+
+macOS or Linux
 
 ```bash
 cp .env.example .env.local
 ```
-Set your key from [Google AI Studio](https://aistudio.google.com/apikey):
-```env
-GEMINI_API_KEY=your_api_key_here
-# Optional: override model
-# GEMINI_MODEL=gemini-4-hydrogen
+
+Windows PowerShell
+
+```powershell
+Copy-Item .env.example .env.local
 ```
 
-### 3. Run Locally
+Open `.env.local` and add your key.
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+The app also accepts `GOOGLE_API_KEY`. The configured default model is `gemini-4-hydrogen`. If your account uses a different model supported by the Interactions API, set `GEMINI_MODEL` in `.env.local` to that model's ID. Keep API keys out of source control.
+
+### 3. Start the app
+
 ```bash
 npm run dev
 ```
-*(On Windows PowerShell if script execution policy blocks `npm.ps1`, run `npm.cmd run dev`.)*
 
-Open [http://localhost:3000](http://localhost:3000) and click **Debug Retention** on any built-in sample draft (`Tech Review`, `Coding Tutorial`, `Creator Vlog`) or upload your own video.
+Open [http://localhost:3000](http://localhost:3000). If port 3000 is unavailable, use `npm run dev -- --port 5173` and open [http://localhost:5173](http://localhost:5173). On Windows, use `npm.cmd` in place of `npm` if PowerShell blocks the npm script.
 
----
+### 4. Try a demo
+
+1. Select **Tech Review**, **Coding Tutorial**, or **Creator Vlog**, or paste your own timestamped transcript.
+2. Click **Debug Retention** to view scores and the retention risk timeline.
+3. Select a timeline marker to inspect a segment. Review the first-30-second hook audit and click **Rewrite Hook**.
+4. Review the timestamped edit checklist and use **Export** for CSV, Markdown, or JSON.
+
+For a rough cut, select **Upload Draft Video** and choose an MP4, MOV, or WebM file up to 100 MB. Live video analysis requires a configured Gemini key and sends the video to Gemini for processing.
+
+### Troubleshooting
+
+- **Still seeing Demo Mode?** Check that `.env.local` is in the project root and restart the development server after changing it.
+- **Live analysis fails?** Check your API key, model ID, and access to the Gemini APIs. Video processing can take longer than script analysis.
+- **Need a production build?** Run `npm run build`, then `npm run start`.
 
 ## Project Structure
 
