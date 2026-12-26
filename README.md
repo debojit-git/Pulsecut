@@ -6,12 +6,26 @@
 </p>
 
 <p align="center">
+  <a href="https://pulsecut-self.vercel.app"><img alt="Live Demo" src="https://img.shields.io/badge/Live%20Demo-pulsecut--self.vercel.app-6366f1?style=for-the-badge&logo=vercel&logoColor=white" /></a>
+</p>
+
+<p align="center">
   <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-black?logo=next.js" />
   <img alt="Gemini 4 Hydrogen" src="https://img.shields.io/badge/Gemini-4%20Hydrogen-4285F4?logo=googlegemini&logoColor=white" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white" />
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white" />
   <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-10b981" />
 </p>
+
+---
+
+## Live Application
+
+**Try PulseCut live:** [https://pulsecut-self.vercel.app](https://pulsecut-self.vercel.app)
+
+![PulseCut Retention Risk Timeline](./docs/pulsecut-timeline.png)
+
+*(Runs instantly in **Demo Mode** without needing an API key; set `GEMINI_API_KEY` in your own deployment for live **Gemini 4 Hydrogen** multimodal analysis.)*
 
 ---
 
@@ -25,9 +39,8 @@ Every creator knows the sinking feeling of spending 15 hours filming and editing
 
 ## Explainer Video
 
-<!-- INVIDEO_VIDEO_LINK -->
-> Explainer video project created in **invideo** (link added upon export).
-https://youtu.be/VeG01Fh8uhY?si=uPHJM0Ejei1TnXf4
+Watch the demo walkthrough on YouTube: [https://youtu.be/VeG01Fh8uhY?si=uPHJM0Ejei1TnXf4](https://youtu.be/VeG01Fh8uhY?si=uPHJM0Ejei1TnXf4)
+
 ---
 
 ## Key Features
