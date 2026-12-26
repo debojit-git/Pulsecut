@@ -27,7 +27,7 @@ Every creator knows the sinking feeling of spending 15 hours filming and editing
 
 <!-- INVIDEO_VIDEO_LINK -->
 > Explainer video project created in **invideo** (link added upon export).
-
+https://youtu.be/VeG01Fh8uhY?si=uPHJM0Ejei1TnXf4
 ---
 
 ## Key Features
