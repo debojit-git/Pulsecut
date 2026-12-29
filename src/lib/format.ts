@@ -9,11 +9,21 @@ export function formatTimestamp(seconds: number): string {
 
 export function parseTimestampToSeconds(label: string): number {
   const clean = label.trim().replace(/[\[\]()]/g, "");
-  const parts = clean.split(":").map((p) => Number(p));
-  if (parts.some((n) => Number.isNaN(n))) return 0;
-  if (parts.length === 2) return parts[0] * 60 + parts[1];
-  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-  return parts[0] || 0;
+  const parts = clean.split(":");
+  if (parts.some((part) => !/^\d+$/.test(part))) return 0;
+
+  const values = parts.map(Number);
+  if (values.length === 2) {
+    const [minutes, seconds] = values;
+    if (seconds > 59) return 0;
+    return minutes * 60 + seconds;
+  }
+  if (values.length === 3) {
+    const [hours, minutes, seconds] = values;
+    if (minutes > 59 || seconds > 59) return 0;
+    return hours * 3600 + minutes * 60 + seconds;
+  }
+  return values.length === 1 ? values[0] : 0;
 }
 
 export function countWords(text: string): number {
