@@ -62,7 +62,14 @@ function parseScriptIntoCues(script: string, fallbackDurationSeconds: number): P
   for (const line of lines) {
     const match = line.match(tsRegex);
     if (match) {
-      raw.push({ startSeconds: parseTimestampToSeconds(match[1]), text: match[2].trim() });
+      const startSeconds = parseTimestampToSeconds(match[1]);
+      if (startSeconds >= 0) {
+        raw.push({ startSeconds, text: match[2].trim() });
+      } else if (raw.length > 0) {
+        raw[raw.length - 1].text += ` ${line}`;
+      } else {
+        raw.push({ startSeconds: 0, text: line });
+      }
     } else if (raw.length > 0) {
       raw[raw.length - 1].text += ` ${line}`;
     } else {
