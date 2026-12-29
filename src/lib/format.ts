@@ -10,25 +10,25 @@ export function formatTimestamp(seconds: number): string {
 export function parseTimestampToSeconds(label: string): number {
   const clean = label.trim().replace(/[\[\]()]/g, "");
   const parts = clean.split(":");
-  if (parts.some((part) => !/^\d+$/.test(part))) return 0;
+  if (parts.some((part) => !/^\d+$/.test(part))) return -1;
 
   const values = parts.map(Number);
   if (values.length === 2) {
     const [minutes, seconds] = values;
-    if (seconds > 59) return 0;
+    if (seconds > 59) return -1;
     return minutes * 60 + seconds;
   }
   if (values.length === 3) {
     const [hours, minutes, seconds] = values;
-    if (minutes > 59 || seconds > 59) return 0;
+    if (minutes > 59 || seconds > 59) return -1;
     return hours * 3600 + minutes * 60 + seconds;
   }
-  return values.length === 1 ? values[0] : 0;
+  return values.length === 1 ? values[0] : -1;
 }
 
 export function countWords(text: string): number {
   const stripped = text.replace(/\[\d{1,2}:\d{2}(?::\d{2})?\]/g, " ").trim();
-  if (!stripped) return 0;
+  if (!stripped) return -1;
   return stripped.split(/\s+/).filter(Boolean).length;
 }
 
