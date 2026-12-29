@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "tsc --module commonjs --moduleResolution node --target ES2022 --outDir node_modules/.cache/pulsecut-tests --esModuleInterop --skipLibCheck tests/format.test.ts tests/demo-analyzer.test.ts && node --test node_modules/.cache/pulsecut-tests/tests/format.test.js node_modules/.cache/pulsecut-tests/tests/demo-analyzer.test.js"
   },
   "dependencies": {
     "@google/genai": "^3.8.0",
