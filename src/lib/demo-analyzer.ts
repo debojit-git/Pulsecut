@@ -70,6 +70,10 @@ function parseScriptIntoCues(script: string, fallbackDurationSeconds: number): P
     }
   }
 
+  // Timestamped drafts can be pasted out of order. Normalize them before
+  // deriving cue end times so the timeline and total duration stay consistent.
+  raw.sort((a, b) => a.startSeconds - b.startSeconds);
+
   if (raw.length === 0) {
     return [
       {
